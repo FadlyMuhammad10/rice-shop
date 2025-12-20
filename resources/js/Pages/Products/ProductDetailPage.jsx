@@ -24,15 +24,25 @@ export default function ProductDetailPage({ product }) {
     const [cartMessage, setCartMessage] = useState("");
 
     const getCurrentPrice = () => {
-        if (!product || !product.tier_prices) return 0;
+        if (!product?.tier_prices?.length) return 0;
 
-        const tier = product.tier_prices.find(
+        const tiers = [...product.tier_prices].sort(
+            (a, b) => a.min_qty - b.min_qty
+        );
+
+        // Cari tier yang cocok
+        const tier = tiers.find(
             (t) =>
                 quantity >= t.min_qty &&
                 (t.max_qty === null || quantity <= t.max_qty)
         );
 
-        return tier ? tier.price : 0;
+        // Kalau tidak ketemu (qty > max terakhir)
+        if (!tier) {
+            return tiers[tiers.length - 1].price;
+        }
+
+        return tier.price;
     };
 
     const getTotalPrice = () => {
@@ -56,6 +66,10 @@ export default function ProductDetailPage({ product }) {
             ((product.base_price - tierPrice) / product.base_price) * 100
         );
     };
+
+    const sortedTiers = [...product.tier_prices].sort(
+        (a, b) => a.min_qty - b.min_qty
+    );
     return (
         <div className="container mx-auto px-4 py-8">
             {/* Breadcrumb */}
@@ -220,11 +234,16 @@ export default function ProductDetailPage({ product }) {
                                 <div className="space-y-3">
                                     {/* Pricing Tiers Grid */}
                                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                                        {product.tier_prices.map((tier) => {
+                                        {sortedTiers.map((tier, index) => {
+                                            const isLastTier =
+                                                index ===
+                                                sortedTiers.length - 1;
+
                                             const isActive =
                                                 quantity >= tier.min_qty &&
                                                 (tier.max_qty === null ||
-                                                    quantity <= tier.max_qty);
+                                                    quantity <= tier.max_qty ||
+                                                    isLastTier); // qty lewat max terakhir
 
                                             const savings = calculateSavings(
                                                 tier.price

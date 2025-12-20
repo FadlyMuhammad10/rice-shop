@@ -22,6 +22,7 @@ class UserPage extends Page
     public string $email;
     public string $role_id;
     public $avatar;
+    public $search = '';
 
     public function index(): void
     {
@@ -111,7 +112,12 @@ class UserPage extends Page
     {
         return $this->cmsView('livewire.admin.user.user-page',
             [
-                'users' => User::with('role')->paginate(10),
+                'users' => User::when($this->search, function ($q) {
+                    $q->where(function ($sub) {
+                        $sub->where('name', 'like', '%'.$this->search.'%')
+                            ->orWhere('email', 'like', '%'.$this->search.'%')->orWhere('username', 'like', '%'.$this->search.'%');
+                    });
+                })->with('role')->paginate(10),
                 'roles' => Role::all()
         ]);
     }

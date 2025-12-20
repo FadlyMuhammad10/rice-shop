@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\ProductTierPrice;
 use App\Models\ProductCategory;
 use App\Models\ProductUnit;
+use App\Models\ProductStock;
 use Livewire\WithFileUploads;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;

@@ -1,7 +1,7 @@
 <div
     class="fixed inset-y-0 left-0 z-50 w-64 bg-card border-r transform transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:inset-0 -translate-x-full">
     <div class="flex flex-col h-full">
-        <div class="flex items-center justify-between p-6 border-b">
+        <div class="flex items-center justify-between p-4 border-b">
             <div class="flex items-center space-x-2">
                 <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                     <span class="text-primary-foreground font-bold text-sm">R</span>
@@ -72,6 +72,23 @@
                     <span>User</span>
                 </div>
             </a>
+        </div>
+        <div class="border-t border-sidebar-border p-4">
+            <div class="flex items-center gap-3 rounded-lg bg-sidebar-accent">
+                <div
+                    class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+                    {{ strtoupper(substr($user->name, 0, 2)) }}
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-sidebar-foreground">{{ $user->name }}</p>
+                    <p class="text-xs text-muted-foreground">{{ $user->email }}</p>
+                </div>
+            </div>
+            <button wire:click="logout"
+                class="mt-4 flex w-full justify-start gap-2 text-sm font-medium text-muted-foreground hover:text-destructive">
+                <x-heroicon-o-arrow-right-end-on-rectangle class="h-5 w-5" />
+                Logout
+            </button>
         </div>
     </div>
 </div>

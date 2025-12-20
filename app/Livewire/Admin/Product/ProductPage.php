@@ -8,10 +8,12 @@ use App\Models\Product;
 use Illuminate\Support\Facades\Log;
 use Livewire\WithPagination;
 use Livewire\WithoutUrlPagination;
+use Livewire\Attributes\Url;
 
 class ProductPage extends Page
 {
     use WithPagination, WithoutUrlPagination;
+    public $search = '';
 
     public function create():void
     {
@@ -21,6 +23,11 @@ class ProductPage extends Page
     public function edit($id):void
     {
         $this->redirect(route('cms.product.edit', $id));
+    }
+
+    public function updatingSearch()
+    {
+        $this->resetPage();
     }
 
     public function delete(int $id): void
@@ -34,7 +41,12 @@ class ProductPage extends Page
     {
         return $this->cmsView('livewire.admin.product.product-page',
             [
-                'products' => Product::with(['productStocks','product_unit'])->paginate(10)
+                'products' => Product::when($this->search, function ($q) {
+                    $q->where(function ($sub) {
+                        $sub->where('name', 'like', '%'.$this->search.'%')
+                            ->orWhere('code', 'like', '%'.$this->search.'%');
+                    });
+                })->with(['productStocks','product_unit'])->paginate(10)
         ]);
     }
 }

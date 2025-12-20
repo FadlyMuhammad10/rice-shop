@@ -10,6 +10,16 @@
         </button>
     </div>
 
+
+    <div class="mb-6 flex flex-col gap-4 md:flex-row">
+        <div class="relative flex-1">
+            <x-heroicon-o-magnifying-glass
+                class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <input type="text" placeholder="Cari produk atau SKU..." wire:model.live.debounce.500ms="search"
+                id="search" class="pl-10 border rounded-md px-3 py-2" />
+        </div>
+    </div>
+
     <table
         class="w-full text-sm text-left text-gray-500 dark:text-gray-400 overflow-hidden rounded-lg border border-gray-200 shadow">
         <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
@@ -37,7 +47,7 @@
                 </th>
             </tr>
         </thead>
-        <tbody class="divide-y">
+        <tbody class="divide-y" wire:loading.remove wire:target="search">
             @forelse ($products as $product)
                 @php
                     $index = $loop->iteration;
@@ -86,10 +96,19 @@
                     </td>
                 </tr>
             @endforelse
+
+        </tbody>
+
+        <tbody wire:loading wire:target="search">
+            <tr>
+                <td colspan="7" class="px-4 py-6 text-center text-gray-500">
+                    Memuat produk...
+                </td>
+            </tr>
         </tbody>
     </table>
 
-    <div class="flex items-center justify-between ">
+    <div wire:loading.remove wire:target="search" class="flex items-center justify-between ">
         <span class="text-sm text-gray-500">
             Menampilkan {{ $products->firstItem() }}
             sampai {{ $products->lastItem() }}
@@ -98,5 +117,6 @@
 
         {{ $products->links() }}
     </div>
+    <div wire:loading wire:target="search"></div>
 
 </div>

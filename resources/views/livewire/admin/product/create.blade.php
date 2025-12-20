@@ -174,7 +174,7 @@
                     <h2 class="text-lg font-semibold">Harga Bertingkat</h2>
                     <p class="text-sm text-muted-foreground">Atur harga berdasarkan kuantitas pembelian</p>
                 </div>
-                <button wire:click="addTier"
+                <button type="button" wire:click="addTier"
                     class="px-4 py-2 text-sm font-medium text-gray-700 gap-2 bg-transparent border border-gray-300 flex rounded-md hover:bg-gray-100">
                     <x-heroicon-o-plus class="w-5 h-5" />
                     Tambah Tingkat
