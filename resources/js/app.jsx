@@ -9,13 +9,7 @@ createInertiaApp({
         const pages = import.meta.glob("./Pages/**/*.jsx", { eager: true });
         const page = pages[`./Pages/${name}.jsx`];
 
-        // Daftar page yang TIDAK pakai layout
-        const noLayoutPages = [];
-
-        // Cek apakah page ini perlu layout
-        if (!page.default.layout && !noLayoutPages.includes(name)) {
-            page.default.layout = (page) => <AppLayout>{page}</AppLayout>;
-        }
+        page.default.layout ??= (page) => <AppLayout>{page}</AppLayout>;
 
         return page;
     },

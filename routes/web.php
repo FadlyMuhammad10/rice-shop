@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\AuthController;
 use App\Livewire\Admin\Dashboard;
 use App\Livewire\Admin\ProductCategoryPage;
 use App\Livewire\Admin\LoginPage;
@@ -46,5 +47,7 @@ Route::prefix('cms')
         Route::get('/stockAdjusment/create', CreatePage::class)->name('stockAdjusment.create');
     });
 
+Route::get('/login', [AuthController::class, 'login'])->name('login');
+Route::get('/register', [AuthController::class, 'register'])->name('register');
 Route::get('/', [HomeController::class, 'index']);
 Route::get('/products/{id}', [HomeController::class, 'productDetail']);
